@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Realistic Basic Calculator</title>
+<style>
+  body {
+    background: #222831;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .calculator {
+    background: #393e46;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    width: 320px;
+    padding: 20px;
+  }
+
+  #display {
+    background: #222831;
+    color: #00ff94;
+    font-size: 2.5rem;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: right;
+    user-select: none;
+    box-shadow: inset 0 0 10px #00ff94;
+    margin-bottom: 20px;
+    height: 60px;
+    overflow-x: auto;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+
+  button {
+    background: #00adb5;
+    border: none;
+    border-radius: 10px;
+    padding: 20px 0;
+    font-size: 1.4rem;
+    color: #eeeeee;
+    cursor: pointer;
+    box-shadow: 0 5px #007f85;
+    transition: background 0.3s ease;
+    user-select: none;
+  }
+  button:active {
+    box-shadow: none;
+    transform: translateY(4px);
+  }
+  button.operator {
+    background: #393e46;
+    color: #00ff94;
+    box-shadow: 0 5px #00663f;
+  }
+  button.zero {
+    grid-column: span 2;
+  }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <div id="display">0</div>
+  <div class="buttons">
+    <button class="operator" data-action="clear">C</button>
+    <button class="operator" data-action="delete">DEL</button>
+    <button class="operator" data-action="divide">÷</button>
+    <button class="operator" data-action="multiply">×</button>
+
+    <button data-number="7">7</button>
+    <button data-number="8">8</button>
+    <button data-number="9">9</button>
+    <button class="operator" data-action="subtract">−</button>
+
+    <button data-number="4">4</button>
+    <button data-number="5">5</button>
+    <button data-number="6">6</button>
+    <button class="operator" data-action="add">+</button>
+
+    <button data-number="1">1</button>
+    <button data-number="2">2</button>
+    <button data-number="3">3</button>
+    <button class="operator" data-action="equals">=</button>
+
+    <button class="zero" data-number="0">0</button>
+    <button data-number=".">.</button>
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById('display');
+  let currentInput = '';
+  let lastInput = '';
+  let operator = null;
+  let resultDisplayed = false;
+
+  function updateDisplay(value) {
+    display.textContent = value;
+  }
+
+  function calculate(n1, n2, op) {
+    const a = parseFloat(n1);
+    const b = parseFloat(n2);
+    if (op === 'add') return a + b;
+    if (op === 'subtract') return a - b;
+    if (op === 'multiply') return a * b;
+    if (op === 'divide') return b === 0 ? 'Error' : a / b;
+    return b;
+  }
+
+  document.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      const number = button.getAttribute('data-number');
+      const action = button.getAttribute('data-action');
+
+      if (number !== null) {
+    
+        if (resultDisplayed) {
+          currentInput = '';
+          resultDisplayed = false;
+        }
+
+        if (number === '.' && currentInput.includes('.')) return;
+
+        currentInput += number;
+        updateDisplay(currentInput);
+      } else if (action !== null) {
+        if (action === 'clear') {
+          currentInput = '';
+          lastInput = '';
+          operator = null;
+          updateDisplay('0');
+        } else if (action === 'delete') {
+          if (!resultDisplayed) {
+            currentInput = currentInput.slice(0, -1);
+            updateDisplay(currentInput || '0');
+          }
+        } else if (action === 'equals') {
+          if (operator && currentInput) {
+            let calculation = calculate(lastInput, currentInput, operator);
+            if (calculation === 'Error') {
+              updateDisplay('Error: Div by 0');
+            } else {
+              calculation = Math.round(calculation * 1e12) / 1e12; 
+              currentInput = calculation.toString();
+            }
+            operator = null;
+            lastInput = '';
+            resultDisplayed = true;
+          }
+        } else {
+          if (currentInput === '' && lastInput !== '') {
+            operator = action;
+          } else if (currentInput !== '') {
+            if (lastInput !== '') {
+              let calculation = calculate(lastInput, currentInput, operator);
+              if (calculation === 'Error') {
+                updateDisplay('Error: Div by 0');
+                currentInput = '';
+                lastInput = '';
+                operator = null;
+                return;
+              }
+              calculation = Math.round(calculation * 1e12) / 1e12;
+              lastInput = calculation.toString();
+              updateDisplay(lastInput);
+            } else {
+              lastInput = currentInput;
+            }
+            operator = action;
+            currentInput = '';
+          }
+          resultDisplayed = false;
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

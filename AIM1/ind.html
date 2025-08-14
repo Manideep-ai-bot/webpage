@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Document</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-around;
+      color: #fff;
+      background-color: black;
+      height: 50px;
+      align-items: center;
+    }
+
+    .container h1 {
+      height: 15px;
+      padding: 5px;
+    }
+
+    .container ul {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 15px;
+      list-style: none;
+    }
+
+    .container li {
+      cursor: pointer;
+    }
+
+    .container li:hover {
+      background-color: #333;
+      border-radius: 5px;
+      padding: 5px 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    .container a {
+      text-decoration: none;
+      color: #fff;
+      display: block;
+      padding: 5px 10px;
+    }
+
+
+    .content-wrapper {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .sidebar {
+      background-color: #222;
+      color: #fff;
+      padding: 20px;
+      width: 200px;
+      border-radius: 12px;
+      height: fit-content;
+      font-family: Arial, sans-serif;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 15px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .sidebar li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      gap: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 8px;
+      transition: background-color 0.3s ease;
+    }
+
+    .sidebar li:hover {
+      background-color: #444;
+    }
+
+    .sidebar img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .main {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: #ffffff;
+      margin-top: 25px;
+      padding: 15px;
+      margin-right: 5px;
+      border: 1px solid #ccc;
+      width: 20%;
+      border-radius: 15px;
+      transition: 1s;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: scale(1.1) translateY(-8px) rotate(-1deg);
+      background-color: #ccc;
+      box-shadow: 2px 2px 2px #a42dff;
+    }
+
+    .card img {
+      max-width: 100px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background-color: black;
+      margin-top: 250px;
+      margin-bottom: 0px;
+      color: white;
+      height: 250px;
+      width: auto;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.1rem;
+    }
+
+
+    @media (max-width: 768px) {
+      .content-wrapper {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .sidebar {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .main {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .card {
+        width: 80%;
+        margin-right: 0;
+      }
+
+      .container ul {
+        flex-direction: column;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <h1>WebTechnologies</h1>
+      <ul>
+        <li><a href="#Home">Home</a></li>
+        <li><a href="#Categories">Categories</a></li>
+        <li><a href="#About">About</a></li>
+        <li><a href="#SignUp">Sign up</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="content-wrapper">
+    <aside class="sidebar">
+      <h2>Languages</h2>
+      <ul>
+        <li><img src="html.png" alt="HTML Logo" /> HTML</li>
+        <li><img src="css.png" alt="CSS Logo" /> CSS</li>
+        <li><img src="js.png" alt="JavaScript Logo" /> JavaScript</li>
+        <li><img src="c.png" alt="C Language Logo" /> C Language</li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="card">
+        <img src="html.png" alt="HTML Logo" />
+        <h3>HTML</h3>
+        <p>HTML (HyperText Markup Language) is the standard markup language for creating web pages and web
+          applications.</p>
+      </div>
+      <div class="card">
+        <img src="css.png" alt="CSS Logo" />
+        <h3>CSS</h3>
+        <p>CSS (Cascading Style Sheets) is used to style and layout web pages, including design, colors, and fonts.</p>
+      </div>
+      <div class="card">
+        <img src="js.png" alt="JavaScript Logo" />
+        <h3>JavaScript</h3>
+        <p>JavaScript is a programming language that enables interactive web pages. It is a core technology of the
+          web.</p>
+      </div>
+      <div class="card">
+        <img src="c.png" alt="C Language Logo" />
+        <h3>C Language</h3>
+        <p>C is a powerful general-purpose programming language used in system/software development and embedded
+          systems.</p>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p>&copy; 2023 WebTechnologies</p>
+  </footer>
+</body>
+
+</html>

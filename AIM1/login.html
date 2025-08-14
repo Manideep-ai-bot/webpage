@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: rgba(241, 241, 241, 0.455);
+            color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .page {
+            background-color: white;
+            border: 2px solid black;
+            border-radius: 20px;
+            padding: 20px 30px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+          label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+         .button {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+         .button button{
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: #80FF00;
+         }
+        .button button a{
+            text-decoration: none;
+            color:black;
+
+        }
+    </style>
+</head>
+<body>
+<form action="sign-up.html"> 
+<div class="page">
+<h1>Sign-In</h1>
+<label for="username">Username:</label>
+        <input type="text" id="username" name="username" required />
+<label for="password">Password:</label>
+        <input type="password" id="password" name="password" required />
+ <div class="button">
+        <button><a href="index.html">Login</a></button>
+          <a href="change.html">Forgot<br>Password</a>
+</div>
+</div>
+</form>
+</body>
+</html>
